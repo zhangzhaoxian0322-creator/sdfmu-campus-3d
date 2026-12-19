@@ -23,6 +23,18 @@
 
 ![放射楼斜俯视 · Blender 渲染](deliverables/campus-walk/radiology/renders/air-preview.jpg)
 
+### 模型与渲染图
+
+| 内容 | 文件 |
+| --- | --- |
+| 当前完整校园，包含放射楼和东门 | [Blender 工程](deliverables/campus-walk/radiology/blender/radiology.blend) · [放射楼 4K](deliverables/campus-walk/radiology/renders/) |
+| 东门精修时的校园场景 | [Blender 工程](deliverables/campus-walk/gate/blender/east-gate.blend) · [东门 4K](deliverables/campus-walk/gate/renders/) |
+| 其他校园视角（东门、放射楼精修前） | [教学北楼](deliverables/north-v6/web/public/air/north-street.webp) · [图书馆](deliverables/north-v6/web/public/air/library.webp) · [同力桥](deliverables/north-v6/web/public/air/tongli.webp) · [校园俯视](deliverables/north-v6/web/public/air/top.webp) |
+| 初版导览模型 | [Blender / GLB 与导入说明](blender/README-导入Blender.md) |
+| 建筑建模脚本 | [图书馆](deliverables/library-v4/library.py) · [教学楼、活动中心和同力桥](deliverables/north-v6/campus.py) · [东门](deliverables/campus-walk/gate/east.py) · [放射楼](deliverables/campus-walk/radiology/building.py) |
+
+本仓库为非官方学习项目，未收录本地评审包和私人交接文件。校徽、校园地图、照片等素材的权利归各自权利人；公开浏览不代表取得第三方素材的再分发许可。
+
 ### 重新打包游戏
 
 在项目根目录安装依赖，再进入游戏目录构建：

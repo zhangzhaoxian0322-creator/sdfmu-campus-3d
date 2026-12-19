@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-16T14:42:40.067Z",
+  "source": "http://127.0.0.1:4173/",
+  "units": "1 unit = 1 meter (glTF is Y-up; Blender import converts to Z-up)",
+  "files": {
+    "architecture": {
+      "filename": "sdfmu-campus-architecture.glb",
+      "bytes": 11870768,
+      "stats": {
+        "byteLength": 11870768,
+        "triangles": 75854,
+        "meshes": 2486,
+        "materials": 264,
+        "textures": 280,
+        "trees": false,
+        "context": false,
+        "mountains": false,
+        "outerTerrain": false,
+        "nodes": 2633,
+        "extensionsUsed": [
+          "KHR_texture_transform",
+          "KHR_materials_emissive_strength",
+          "KHR_materials_clearcoat",
+          "KHR_materials_unlit"
+        ]
+      },
+      "ms": 3192
+    },
+    "withTrees": {
+      "filename": "sdfmu-campus-with-trees.glb",
+      "bytes": 12030244,
+      "stats": {
+        "byteLength": 12030244,
+        "triangles": 76134,
+        "meshes": 2491,
+        "materials": 269,
+        "textures": 280,
+        "trees": true,
+        "context": false,
+        "mountains": false,
+        "outerTerrain": false,
+        "nodes": 2638,
+        "extensionsUsed": [
+          "KHR_texture_transform",
+          "KHR_materials_emissive_strength",
+          "KHR_materials_clearcoat",
+          "KHR_materials_unlit",
+          "EXT_mesh_gpu_instancing"
+        ]
+      },
+      "ms": 11881
+    },
+    "treeCsv": {
+      "filename": "tree-positions.csv",
+      "bytes": 125350,
+      "instances": 1349
+    },
+    "landmarkAnchors": {
+      "filename": "landmark-anchors.csv",
+      "rows": 23
+    }
+  },
+  "treeInstances": 1349,
+  "sceneStats": {
+    "treeCount": 1349,
+    "source": "procedural Three.js campus twin"
+  },
+  "errors": []
+}
