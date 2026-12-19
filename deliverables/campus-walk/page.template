@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>山一大 · 漫步长城路校区</title>
+<link rel="icon" type="image/png" href="__BADGE__">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#17232a;color:#fff;font:14px "Microsoft YaHei",sans-serif;user-select:none}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}canvas:active{cursor:grabbing}
+[hidden]{display:none!important}button{font:inherit;color:inherit;cursor:pointer}
+#hud{position:absolute;inset:0;pointer-events:none;--edge:clamp(14px,2vw,32px);background:linear-gradient(180deg,#14233036,transparent 14%,transparent 84%,#1423302b)}
+#place{display:flex;align-items:center;gap:12px;position:absolute;top:var(--edge);left:var(--edge);text-shadow:0 1px 5px #12202c}
+#place img{width:49px;height:42px;padding:2px;border-radius:7px;background:white;object-fit:contain;box-shadow:0 3px 12px #0a172229}
+small{font-size:11px;color:#fff;letter-spacing:.1em}strong{display:block;font-size:18px;font-weight:600;letter-spacing:.06em;margin-top:2px}
+.glass{background:#13252dbd;border:1px solid #ffffff40;box-shadow:0 4px 18px #0c18232b;backdrop-filter:blur(12px);border-radius:12px}
+#mode{position:absolute;right:var(--edge);top:var(--edge);padding:8px 13px;pointer-events:auto;display:flex;align-items:center;gap:9px}
+#mode:hover{background:#162733e6}
+kbd{font:600 12px Arial;color:white;display:inline-block;padding:4px 7px;border-radius:5px;border:1px solid #ffffff40;background:#ffffff1a}
+#reticle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 3px #1d252b}
+#tips,#msg{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);display:flex;gap:19px;align-items:center;white-space:nowrap;font-size:13px;padding:11px 19px;transition:opacity .42s}
+#tips span{display:flex;gap:7px;align-items:center}
+#msg{bottom:15%;background:#102733c9;border-radius:8px}
+#screen{position:absolute;inset:0;background:#101d296e;display:grid;place-content:center;text-align:center;backdrop-filter:blur(5px);z-index:4}
+h1{font-weight:500;letter-spacing:.1em;font-size:26px;margin:0 0 18px}#screen p{font-size:14px;line-height:2;margin:0 10px 22px;color:#f1f5fa}
+#resume{background:#fff;color:#20333d;border:0;font-weight:600;padding:12px 44px;border-radius:12px;justify-self:center}
+#stick{position:absolute;left:30px;bottom:32px;background:#15252a44;border:1px solid #ffffff6b;width:106px;height:106px;border-radius:50%;pointer-events:auto;touch-action:none;display:none}
+#knob{position:absolute;left:31px;top:31px;width:42px;height:42px;border-radius:50%;background:#ffffffa8}
+@media(pointer:coarse){#stick{display:block}#mode kbd{display:none}}
+@media(max-width:740px){#tips{font-size:12px;gap:10px;padding:8px}#tips span:nth-child(n+3){display:none}#place img{width:38px;height:34px}strong{font-size:15px}#place{gap:7px}small{font-size:10px}#mode{font-size:12px;padding:7px}#msg{white-space:normal;width:max-content;max-width:85%;bottom:24%}}
+#buttons{position:absolute;right:var(--edge);top:var(--edge);display:flex;gap:8px;pointer-events:auto}
+#buttons button,#buttons #mode{position:static;padding:8px 12px;display:flex;align-items:center;gap:7px}
+#buttons button:hover,#mini:hover,#fold:hover{background:#173745}
+#buttons #fly[aria-pressed=true]{background:#205d66}
+#height{position:absolute;right:var(--edge);top:calc(var(--edge) + 52px);padding:5px;display:flex;align-items:center;gap:5px;font:13px Arial;pointer-events:auto}
+#height button{background:#ffffff1a;border:0;border-radius:8px;width:35px;height:34px;touch-action:none;font-size:20px}
+#meters{min-width:50px;text-align:center}
+#corner{position:absolute;right:var(--edge);bottom:var(--edge);width:clamp(152px,15vw,208px);pointer-events:auto}
+#mini{display:block;width:100%;padding:4px;overflow:hidden}
+#radar{display:block;width:100%;height:auto;cursor:pointer;border-radius:9px}
+#mini div{position:relative}
+#mini footer{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;height:31px;padding-top:4px}
+#mini kbd{padding:2px 5px}
+#fold,#closeMap{position:absolute;top:9px;right:9px;display:grid;place-items:center;background:#18373de0;border:1px solid #ffffff50;border-radius:8px;width:28px;height:28px;line-height:1;font-size:20px}
+#corner.folded{width:auto}#corner.folded #mini{padding:3px 10px}#corner.folded #mini div,#corner.folded #fold{display:none}
+.arrow{position:absolute;top:50%;left:50%;pointer-events:none;filter:drop-shadow(0 2px 2px #1238);z-index:3;width:24px;height:26px}
+.arrow:after,.arrow:before{content:'';position:absolute;inset:0;clip-path:polygon(50% 0,99% 100%,50% 80%,1% 100%);background:white}
+.arrow:after{inset:4px 4px 5px;background:#126aff}
+.compass{position:absolute;top:7px;left:8px;background:#17343abd;color:white;border-radius:5px;padding:3px 5px;font:bold 11px Arial;pointer-events:none}
+#atlas{position:absolute;inset:0;z-index:6;background:#091a25a8;backdrop-filter:blur(7px);display:grid;place-items:center;overflow:auto;padding:10px}
+#panel{width:min(1130px,95vw,151dvh);background:#102933f5;padding:16px;position:relative;border-radius:18px}
+#panel header,#panel footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#panel header{margin-bottom:14px}
+#panel header b{font-size:19px;letter-spacing:.05em}
+#panel header button,#options button{background:#ffffff12;border:1px solid #ffffff2b;padding:8px 14px;border-radius:9px}
+#panel #closeMap{position:static;padding:0;width:35px;height:35px}
+#overview{margin-left:auto;color:#9df1e2}
+#chart{position:relative;overflow:hidden;border-radius:11px;background:#90ab91}
+#sheet{height:auto;width:100%;cursor:crosshair}
+#chart .pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;border:1px solid #ffffff8c;background:#153c43ed;box-shadow:0 2px 7px #1234;border-radius:8px;font-size:13px;padding:5px 9px}
+#panel button:hover,#chart .pin:hover,#chart .pin:focus{background:#007a77;color:white;z-index:4}
+#panel footer{font-size:13px;color:#cedcde;margin-top:13px}
+#panel footer span:first-child{color:#8ed4ff}
+#options{display:none}
+@media(max-width:1000px){#tips{left:var(--edge);transform:none}#tips span:nth-child(n+3){display:none}}
+@media(pointer:coarse){#tips{bottom:26%;left:50%;transform:translateX(-50%)}#mini kbd,#buttons kbd{display:none}}
+@media(max-width:740px),(max-height:536px){
+ #panel{width:min(94vw,790px);padding:10px}
+ #buttons button,#buttons #mode{padding:7px 9px;font-size:12px} #buttons kbd,#mini kbd{display:none}
+ #corner{width:118px}#mini footer{font-size:12px;height:25px}
+ #panel header{margin-bottom:9px}#panel header b{font-size:16px}
+ #options{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}
+ #options button{font-size:12px;padding:9px 0}
+ #chart .pin{height:20px;width:20px;font-size:11px;border-radius:12px;padding:0}
+ #chart #here{width:17px;height:18px}
+ #panel footer{font-size:11px} #panel footer span:first-child{display:none}
+ #tips{bottom:155px;left:50%;transform:translateX(-50%)}
+}
+@media(max-height:536px) and (orientation:landscape){
+ #panel{width:min(94vw,172dvh);padding:7px}
+ #panel header{margin-bottom:6px} #panel footer,#options{display:none}
+ #chart .pin{height:auto;width:auto;border-radius:6px;font-size:10px;padding:3px}
+ #tips{bottom:12px}
+}
+#area{pointer-events:auto;background:none;border:0;display:block;padding:2px 0;text-shadow:0 1px 4px #112934;font-size:18px;font-weight:600;letter-spacing:.05em}
+#area:after{content:' ›';color:#d6fff2}
+#height #panorama{font-size:13px;width:46px}
+#worldLabels button{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);white-space:nowrap;border:1px solid #fff7;font-size:13px;padding:5px 10px;color:white;background:#0b2b3cdd;box-shadow:0 3px 8px #14243238;border-radius:9px;line-height:18px}
+#worldLabels button:after{position:absolute;content:'';left:50%;bottom:-5px;margin-left:-4px;width:7px;height:7px;border-radius:100%;background:#85f2e0;box-shadow:0 0 0 2px #103340}
+#worldLabels button:hover,#worldLabels button.chosen{background:#087a71}
+#spot{position:absolute;left:var(--edge);top:calc(var(--edge) + 58px);width:min(325px,88vw);padding:17px;pointer-events:auto;background:#102a35ed;z-index:3}
+#spot small{color:#87d6c6}#spot b{font-size:20px;display:block;margin:5px 0}
+#spot p{font-size:14px;line-height:1.7;color:#d2e1e4;margin:8px 0 14px}
+#spot div{display:flex;gap:9px}#spot div button{padding:9px 15px;border:1px solid #fff3;background:#ffffff10;border-radius:8px}
+#spot div #toGround{background:#b1f2dd;color:#11353a;font-weight:600}
+#dismiss{position:absolute;top:9px;right:10px;width:32px;height:32px;border:0;background:transparent;font-size:22px}
+#search{max-width:38%;padding:9px 12px;border:1px solid #ffffff30;border-radius:9px;background:#ffffff11;color:white;font-size:14px;outline-color:#7ce2db}
+#search::placeholder{color:#abc6ce}
+#atlas{backdrop-filter:blur(2px);background:#091a2566}
+#chart{touch-action:none}
+#chart #sheet{touch-action:none}
+#mapTip{min-height:18px}
+#chart .pin{z-index:1}
+#chart .pin:focus-visible{outline:3px solid #054fd9}
+#chart .pin:hover{z-index:5}
+#msg{pointer-events:none}
+@media(min-width:741px) and (max-width:990px){#chart .pin{font-size:11px;padding:4px 6px}}
+@media(max-width:375px){#place small{display:none}#area{max-width:104px;font-size:12px}}
+
+#panel header b{margin-right:12px}
+#panel #overview{white-space:nowrap}
+#options button{min-width:0}
+@media(max-width:740px){
+ #area{font-size:14px}#place small{font-size:9px}
+ #panel header b{display:none}#panel #search{max-width:53%;width:100%;min-width:0;font-size:13px}
+ #panel header button{font-size:12px;padding:8px}
+ #spot{top:110px;padding:13px}
+ #worldLabels button{font-size:11px;padding:3px 6px}
+ #options button{font-size:11px}
+}
+@media(max-height:490px){#spot{top:61px;width:265px;padding:10px}#spot p{font-size:12px;margin:4px 0 8px}#spot b{font-size:15px}}
+#gatePhotos{margin-top:10px;color:#b1f2dd;text-align:left;padding:10px 0 0;background:none;border:none;border-top:1px solid #ffffff24;width:100%}
+#gatePhotos:hover{text-decoration:underline}
+#gateViewer{margin:auto;padding:0;border:0;background:#091418;color:#fff;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+#gateViewer[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#gateViewer::backdrop{background:#091418}
+#gateFrame{display:grid;align-items:center;overflow:auto;overscroll-behavior:contain}
+#gateImage{display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;cursor:zoom-in}
+#gateFrame.zoom #gateImage{width:auto;height:auto;cursor:zoom-out}
+#gateViewer footer{display:flex;gap:8px;align-items:center;padding:10px clamp(10px,2vw,28px) max(10px,env(safe-area-inset-bottom));background:#102730}
+#gateViewer footer div{margin-right:auto}
+#gateViewer small{display:block;color:#abc5c6;margin-top:3px}
+#gateViewer button{padding:0 13px;height:40px;border-radius:8px;background:#ffffff10;border:1px solid #ffffff30;font-size:20px}
+#gateViewer #closeGate{font-size:14px;margin-left:4px;color:#b1f2dd}
+#gateViewer button:hover{background:#235750}
+@media(max-width:430px){#gateViewer footer{gap:4px;font-size:12px}#gateViewer button{padding:0 10px}}
+</style></head>
+<body>
+<canvas id="view" tabindex="0" aria-label="长城路校区三维漫游"></canvas>
+<div id="hud" hidden>
+<div id="place"><img src="__BADGE__" alt="山东第一医科大学校徽"><div><small>山一大 · 长城路校区</small><button id="area" title="查看介绍 · I">教学楼北楼</button></div></div>
+<div id="buttons"><button id="fly" class="glass"><kbd>F</kbd><span id="flightLabel">飞行</span></button><button id="mode" class="glass" title="切换视角"><kbd>V</kbd><span id="label">第一人称</span></button></div>
+<div id="height" class="glass" hidden><button id="panorama" title="全校俯瞰">全校</button><button id="descend" aria-label="下降 Q">−</button><span id="meters"></span><button id="ascend" aria-label="上升 E">＋</button></div>
+<div id="corner"><button id="mini" class="glass" title="打开校园地图 (M)" aria-expanded="false"><div><canvas id="radar" width="384" height="244"></canvas><i id="pointer" class="arrow"></i><span class="compass">N ↑</span></div><footer><kbd>M</kbd>校园地图</footer></button><button id="fold" title="收起小地图" aria-label="收起小地图">−</button></div>
+<div id="worldLabels"></div>
+<section id="spot" class="glass" hidden><button id="dismiss" aria-label="收起地点介绍">×</button>
+<small id="kind"></small><b id="spotName"></b><p id="desc"></p>
+<div><button id="toGround">到这里步行</button><button id="toAir">空中看</button></div>
+<button id="gatePhotos" hidden>查看 4K 渲染图　›</button></section>
+<div id="reticle"></div>
+<div class="glass" id="tips"><span><kbd>W A S D</kbd>移动</span><span id="look">点击画面，移动鼠标转向</span><span><kbd>Shift</kbd>跑步</span><span><kbd>Esc</kbd>暂停</span></div>
+<div id="msg" hidden></div><div id="stick"><div id="knob"></div></div>
+</div>
+<div id="atlas" hidden role="dialog" aria-modal="true" aria-label="校园地图">
+<section id="panel" class="glass"><header><b>校园地图</b><input type="search" id="search" autocomplete="off" placeholder="搜楼名、地点或简称" aria-label="搜索校园地点"><button id="overview">全校俯瞰</button><button id="closeMap" aria-label="关闭地图">×</button></header>
+<div id="chart"><canvas id="sheet" width="1602" height="833"></canvas><i class="arrow" id="here"></i><span class="compass">N ↑</span></div>
+<div id="options"></div><footer><span>▲ 当前位置与朝向</span><span id="mapTip"></span></footer></section></div>
+<dialog id="gateViewer" aria-labelledby="gateTitle">
+<div id="gateFrame"><img id="gateImage" alt="校园三维渲染" title="点击查看原尺寸，再次点击还原" draggable="false"></div>
+<footer><div><b id="gateTitle" aria-live="polite"></b><small>Blender 4K · 按照片估算，非实拍</small></div>
+<button id="prevGate" aria-label="上一张">‹</button><button id="nextGate" aria-label="下一张">›</button><button id="closeGate" autofocus>返回漫步</button></footer>
+</dialog>
+<div id="screen"><h1 id="title">正在进入校园</h1><p id="note">长城路校区 · 教学楼北楼</p><button id="resume" hidden>继续漫步</button></div>
+<script>window.embedded=__DATA__;</script>
+<script>__APP__</script>
+</body></html>

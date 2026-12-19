@@ -1,0 +1,832 @@
+{
+  "meta": {
+    "title": "山东第一医科大学泰安长城路校区",
+    "address": "山东省泰安市岱岳区长城路619号",
+    "postcode": "271016",
+    "motto": "跬步千里，止于至善",
+    "generatedAt": "2026-12-16",
+    "disclaimer": "本页内容为“山一大·长城路校区数字孪生”项目依据公开资料整理的导览数据，非学校官方发布；统计与配置信息截至2026年12月16日，可能随学校发展更新。空间方位以官方迎新平面图为骨架，并对照 Apple Maps 卫星影像校正了图书馆朝东入口等主要建筑方位与绿化；校医院、校史馆、大学生活动中心等未在图面标注的对象已用谨慎措辞说明。本页不构成精确导航或办事依据，请以学校官方最新信息与现场标识为准。"
+  },
+  "sources": [
+    {
+      "id": "official-intro",
+      "title": "学校简介",
+      "publisher": "山东第一医科大学（山东省医学科学院）",
+      "url": "https://www.sdfmu.edu.cn/xxgk1/xxjj.htm",
+      "date": "未标注（页面持续更新）",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "charter",
+      "title": "山东第一医科大学章程",
+      "publisher": "山东第一医科大学（山东省医学科学院）",
+      "url": "https://www.sdfmu.edu.cn/xxgk1/dxzc.htm",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "culture-motto",
+      "title": "校训",
+      "publisher": "山东第一医科大学文化网",
+      "url": "https://dxwh.sdfmu.edu.cn/jsln/xx.htm",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "culture-xf",
+      "title": "校风",
+      "publisher": "山东第一医科大学文化网",
+      "url": "https://dxwh.sdfmu.edu.cn/jsln/xf.htm",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "culture-xf1",
+      "title": "学风",
+      "publisher": "山东第一医科大学文化网",
+      "url": "https://dxwh.sdfmu.edu.cn/jsln/xf1.htm",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "culture-spirit",
+      "title": "校（院）精神",
+      "publisher": "山东第一医科大学文化网",
+      "url": "https://dxwh.sdfmu.edu.cn/jsln/x_y_js.htm",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "library-intro",
+      "title": "馆情简介",
+      "publisher": "山东第一医科大学图书馆",
+      "url": "https://lib.sdfmu.edu.cn/bggk/gqjj.htm",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "nursing-guide",
+      "title": "护理学院迎新季丨护院萌新，收下这份校园攻略吧！",
+      "publisher": "山东第一医科大学护理学院",
+      "url": "https://nursing.sdfmu.edu.cn/info/1128/3931.htm",
+      "date": "2022-08-25",
+      "accessed": "2026-12-16",
+      "type": "guide"
+    },
+    {
+      "id": "campus-map",
+      "title": "山东第一医科大学（泰安长城路校区）校园地图（官方迎新系统）",
+      "publisher": "山东第一医科大学迎新系统",
+      "url": "https://www.sdfmu.edu.cn/yingxin/images/campus_map2.jpg",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "sohu-guide",
+      "title": "迎新|泰医雷达式旅游全方位攻略",
+      "publisher": "泰山医学院（搜狐号）",
+      "url": "https://m.sohu.com/a/165052474_649572/",
+      "date": "2017-08-16",
+      "accessed": "2026-12-16",
+      "type": "media"
+    },
+    {
+      "id": "pharmacy-2017",
+      "title": "药学院组织2017级新生参观校园、药用植物园及校史展览馆",
+      "publisher": "山东第一医科大学新闻网",
+      "url": "https://news.sdfmu.edu.cn/info/1005/17281.htm",
+      "date": "2017-09-11",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "baijiahao-2023",
+      "title": "云游山一大：泰安长城路校区与你有约！",
+      "publisher": "山东第一医科大学官方百家号",
+      "url": "https://baijiahao.baidu.com/s?id=1772620855331661902",
+      "date": "2023-07-28",
+      "accessed": "2026-12-16",
+      "type": "media"
+    },
+    {
+      "id": "museum-intro",
+      "title": "医学影像博物馆简介",
+      "publisher": "山东第一医科大学放射学院",
+      "url": "https://rad.sdfmu.edu.cn/info/1038/8173.htm",
+      "date": "2023-01-05",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "museum-site",
+      "title": "医学影像博物馆官网（首页）",
+      "publisher": "山东第一医科大学医学影像博物馆",
+      "url": "https://radiologymuseum.sdfmu.edu.cn/index.htm",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "dag-intro",
+      "title": "档案馆(校史馆)简介",
+      "publisher": "山东第一医科大学档案馆（校史馆）",
+      "url": "https://dag.sdfmu.edu.cn/daggk1/dag_xsg_jj1.htm",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "dag-reopen",
+      "title": "泰安校区校史馆重新开放迎来首批新生参观",
+      "publisher": "山东第一医科大学档案馆（校史馆）",
+      "url": "https://dag.sdfmu.edu.cn/info/1022/1094.htm",
+      "date": "2020-09-23",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "dag-history",
+      "title": "校史馆简介",
+      "publisher": "山东第一医科大学档案馆（校史馆）",
+      "url": "https://dag.sdfmu.edu.cn/xsg1/xsgjj.htm",
+      "date": "未标注",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "student-center-plan",
+      "title": "泰安校区大学生活动服务中心",
+      "publisher": "山东第一医科大学基建处",
+      "url": "https://construction.sdfmu.edu.cn/info/1007/1795.htm",
+      "date": "未标注（列表日期2024-04-01）",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "student-center-tender",
+      "title": "【采购公告】山东第一医科大学（山东省医学科学院）泰安校区大学生活动服务中心中央空调机组项目",
+      "publisher": "山东第一医科大学",
+      "url": "https://www.sdfmu.edu.cn/info/1074/2897.htm",
+      "date": "2019-11-26",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "construction-news",
+      "title": "彭春雷到大学生活动服务中心(泰安校区）工地调研项目进展情况",
+      "publisher": "山东第一医科大学基建处",
+      "url": "https://construction.sdfmu.edu.cn/info/1008/1193.htm",
+      "date": "未标注（约2019年7月）",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "north-field",
+      "title": "泰安校区北操场升级改造项目",
+      "publisher": "山东第一医科大学基建处",
+      "url": "https://construction.sdfmu.edu.cn/info/1007/1156.htm",
+      "date": "未标注（列表日期2018-10-29）",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "pharmacy-2023",
+      "title": "@山一大萌新，开学攻略来啦~",
+      "publisher": "山东第一医科大学药学院",
+      "url": "https://sps.sdfmu.edu.cn/info/1053/8434.htm",
+      "date": "2023-08-25",
+      "accessed": "2026-12-16",
+      "type": "guide"
+    },
+    {
+      "id": "rad-college-2025",
+      "title": "四秩芳华⑦|40周年系列活动倒计时1天！",
+      "publisher": "山东第一医科大学放射学院",
+      "url": "https://rad.sdfmu.edu.cn/info/1038/13423.htm",
+      "date": "2025-10-01",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "tsmc-anniv",
+      "title": "泰山医学院独立办学40周年暨历史沿革123周年校庆公告（第一号）",
+      "publisher": "山东第一医科大学新闻网",
+      "url": "https://news.sdfmu.edu.cn/info/1003/15411.htm",
+      "date": "2014-07-04",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "lifesci-2017",
+      "title": "生命科学学院开展新生游园活动",
+      "publisher": "山东第一医科大学生命科学学院",
+      "url": "https://ls.sdfmu.edu.cn/info/1087/1536.htm",
+      "date": "2017-09-11",
+      "accessed": "2026-12-16",
+      "type": "official"
+    },
+    {
+      "id": "apple-maps-sat",
+      "title": "Apple Maps 卫星影像：山东第一医科大学泰安长城路校区",
+      "publisher": "Apple Maps",
+      "url": "https://maps.apple.com.cn/frame?map=hybrid&center=36.131783%2C117.092674&span=0.012731%2C0.016199",
+      "date": "影像日期未标注",
+      "accessed": "2026-12-16",
+      "type": "map"
+    },
+    {
+      "id": "esri-imagery",
+      "title": "World Imagery 卫星影像（Esri）",
+      "publisher": "Esri",
+      "url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+      "date": "影像日期未标注",
+      "accessed": "2026-12-16",
+      "type": "map"
+    }
+  ],
+  "facts": [
+    {
+      "label": "校区地址",
+      "value": "山东省泰安市岱岳区长城路619号",
+      "unit": "",
+      "note": "泰安长城路校区；护理学院、药学院、生命科学学院等页面多写作“泰安市长城路619号”，放射学院2025年校友指引写作“山东省泰安市岱岳区长城路619号”",
+      "sourceIds": ["rad-college-2025", "nursing-guide", "lifesci-2017"]
+    },
+    {
+      "label": "邮政编码",
+      "value": "271016",
+      "unit": "",
+      "note": "护理学院、生命科学学院页脚及2014年校庆公告均作271016；2019年一份校内采购公告落款作271000，本报告采用271016",
+      "sourceIds": ["nursing-guide", "tsmc-anniv", "lifesci-2017"]
+    },
+    {
+      "label": "校区构成",
+      "value": "济南校区、泰安长城路校区、泰安天外村校区、历下校区、章丘校区",
+      "unit": "",
+      "note": "《山东第一医科大学章程》第二条；济南校区为主校区。“泰安校区”不等同于“泰安长城路校区”",
+      "sourceIds": ["charter"]
+    },
+    {
+      "label": "办学历史起点",
+      "value": "1915",
+      "unit": "年",
+      "note": "创建于1915年的山东省立医学讲习所（济南南关演武厅）；2014年泰山医学院校庆公告另追溯至1891年华美医院医校，本报告按现行官网口径采用1915年",
+      "sourceIds": ["official-intro", "dag-history", "tsmc-anniv"]
+    },
+    {
+      "label": "学校组建",
+      "value": "2019年2月",
+      "unit": "",
+      "note": "泰山医学院、山东省医学科学院、山东省立医院、山东省千佛山医院整合组建，同时挂山东省医学科学院牌子",
+      "sourceIds": ["official-intro"]
+    },
+    {
+      "label": "总占地面积",
+      "value": "6000余",
+      "unit": "亩",
+      "note": "校（院）总占地面积，含济南、泰安等校区，不是长城路校区单独面积；长城路校区单独占地面积未见权威公开数据",
+      "sourceIds": ["official-intro"]
+    },
+    {
+      "label": "在校全日制学生",
+      "value": "26929",
+      "unit": "人",
+      "note": "本科生21170人、硕博研究生4829人、留学生930人；官网学校简介页面数据（访问日期2026-12-16，页面未标注统计截止时间），时效性强，请以最新官网为准",
+      "sourceIds": ["official-intro"]
+    },
+    {
+      "label": "全国文明校园",
+      "value": "2025年",
+      "unit": "",
+      "note": "校（院）获评全国文明校园",
+      "sourceIds": ["official-intro"]
+    },
+    {
+      "label": "校训",
+      "value": "跬步千里，止于至善",
+      "unit": "",
+      "note": "文化网“校训”栏目与大学章程一致；原泰山医学院校训为“明德、学是、格物、求真”（见2014年校庆公告），2017年药学院新闻仍沿用旧校训，属不同时期口径，请勿混用",
+      "sourceIds": ["culture-motto", "charter", "tsmc-anniv"]
+    },
+    {
+      "label": "校风学风与精神",
+      "value": "校风：崇贤、尚雅、和谐、向上；学风：乐学、善思、明礼、自信；校（院）精神：自强不息",
+      "unit": "",
+      "note": "文化网“精神理念”栏目；另据大学章程，校庆日为5月28日，代表色为“山一大紫”（C:60、M:100、Y:15、K:0）",
+      "sourceIds": ["culture-xf", "culture-xf1", "culture-spirit", "charter"]
+    },
+    {
+      "label": "泰山图书馆建筑面积",
+      "value": "37,017",
+      "unit": "㎡",
+      "note": "全馆由济南黄河图书馆（约65,000㎡）与泰安泰山图书馆组成，总建筑面积106,411㎡",
+      "sourceIds": ["library-intro"]
+    },
+    {
+      "label": "图书馆藏书",
+      "value": "508万余",
+      "unit": "册",
+      "note": "两馆合计：纸质图书296万余册、电子图书212万种；另有纸本期刊3,335份、报纸281份、电子数据库79个。非泰山图书馆单馆数据",
+      "sourceIds": ["library-intro"]
+    },
+    {
+      "label": "泰山图书馆楼层",
+      "value": "5",
+      "unit": "层",
+      "note": "护理学院2022年迎新攻略；图书馆馆情简介未列楼层数",
+      "sourceIds": ["nursing-guide"]
+    },
+    {
+      "label": "泰山图书馆馆舍布局",
+      "value": "流通书库8个、报刊阅览区2个、数字阅览空间1个、工具书库与样本书库各1个、过期期刊报纸阅览室5个、密集书库6个",
+      "unit": "",
+      "note": "图书馆馆情简介；另设自助借还机、朗读亭、读报机和歌德电子书借阅机等",
+      "sourceIds": ["library-intro"]
+    },
+    {
+      "label": "食堂数量",
+      "value": "6",
+      "unit": "个",
+      "note": "龙山厅、傲徕厅、凤凰厅、天烛厅、泰山厅、东岳厅",
+      "sourceIds": ["pharmacy-2017", "nursing-guide"]
+    },
+    {
+      "label": "学生宿舍配置",
+      "value": "四人寝、上床下桌、空调、阳台、共用卫生间",
+      "unit": "",
+      "note": "护理学院2022年迎新攻略；2022年暑期还对宿舍窗帘、暖气片及阳台进行改造；配置可能随楼栋与年份调整，以学校最新安排为准",
+      "sourceIds": ["nursing-guide"]
+    },
+    {
+      "label": "泰安校区校史馆建筑面积",
+      "value": "1200",
+      "unit": "㎡",
+      "note": "2014年初建，2020年9月完成升级改造并对外开放；济南主校区校史馆建筑面积4927㎡、展览面积3580㎡，2023年9月开馆",
+      "sourceIds": ["dag-intro", "dag-reopen", "dag-history"]
+    },
+    {
+      "label": "医学影像博物馆馆舍面积",
+      "value": "2000",
+      "unit": "㎡",
+      "note": "始建于2005年，全国唯一医学影像学领域专业性博物馆；藏品设备200余台套、文献资料1万余册、科普展板150余块",
+      "sourceIds": ["museum-intro"]
+    },
+    {
+      "label": "大学生活动服务中心建筑面积",
+      "value": "15,751",
+      "unit": "㎡",
+      "note": "基建处校园规划页数据；2019年采购公告作15,351㎡、2019年建设新闻作15,000㎡，口径不一，导览文字采用“约1.5万㎡”",
+      "sourceIds": ["student-center-plan", "student-center-tender", "construction-news"]
+    },
+    {
+      "label": "大学生活动服务中心会堂座位",
+      "value": "1400",
+      "unit": "座",
+      "note": "会堂建筑面积3,100㎡，池座一层、楼座一层；另有风雨操场2,800㎡、学生活动区4,900㎡、看台两层（773人）",
+      "sourceIds": ["student-center-plan"]
+    },
+    {
+      "label": "北操场占地",
+      "value": "19,000",
+      "unit": "㎡",
+      "note": "2018年启动升级改造（当年冬季一度停工，后续进展未见公开报道）；即2022年攻略所称“老体”（据位置与描述推断）",
+      "sourceIds": ["north-field", "nursing-guide"]
+    },
+    {
+      "label": "2023年泰安长城路校区新生",
+      "value": "2673",
+      "unit": "人",
+      "note": "当年校（院）各类新生共6,748人，其中泰安长城路校区2,673人；仅作年度参考",
+      "sourceIds": ["pharmacy-2023"]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "library",
+      "name": "泰山图书馆",
+      "short": "图书馆",
+      "en": "Taishan Library",
+      "category": "图书文化",
+      "subtitle": "中轴线上的知识殿堂",
+      "summary": "东方大道中轴线上的知识殿堂，玻璃穹顶与五层书海相映。",
+      "description": "泰山图书馆坐落于东方大道中轴线上、文源广场西侧，是校园的标志性建筑。主入口朝东，正对文源广场、东方大道与东门方向，由东向西望去，玻璃穹顶、通透视线的幕墙与悬挑大屋盖构成校园中轴的视觉焦点。馆舍建筑面积37,017平方米，共五层，设有流通书库8个、报刊阅览区2个、数字阅览空间1个，以及工具书库、样本书库各1个、过期期刊报纸阅览室5个、密集书库6个。",
+      "tags": ["五层", "玻璃穹顶", "中轴地标", "入口朝东"],
+      "stats": [
+        { "label": "建筑面积", "value": "37,017", "unit": "㎡" },
+        { "label": "楼层", "value": "5", "unit": "层" },
+        { "label": "流通书库", "value": "8", "unit": "个" }
+      ],
+      "sourceIds": ["library-intro", "nursing-guide", "campus-map", "sohu-guide", "apple-maps-sat", "esri-imagery"],
+      "confidence": "high",
+      "locationNote": "东方大道中轴线上、文源广场西侧（官方平面图）；主入口朝东，面向文源广场与东门，教学楼北楼、南楼分别在其东北与东南方向（Apple Maps 卫星影像核对）",
+      "tour": "沿着东方大道由东向西走，泰山图书馆的东入口便迎在眼前。抬头是中央的玻璃穹顶，两侧是通透的玻璃幕墙；五层馆舍里藏着书库与阅览区，总有一处安静角落。站在文源广场回望它朝东的大门，是校园中轴最完整的一帧。"
+    },
+    {
+      "id": "wenyuan-plaza",
+      "name": "文源广场",
+      "short": "文源广场",
+      "en": "Wenyuan Plaza",
+      "category": "图书文化",
+      "subtitle": "图书馆门前的青春舞台",
+      "summary": "图书馆正前方的开阔广场，晨读、社团与大型活动的舞台。",
+      "description": "文源广场位于图书馆正前方，是东方大道中轴线上的开阔广场。2017年迎新攻略记载，这里是学校大型活动与社团活动的举办地，清晨有人晨读，夜晚则人声鼎沸。广场北、南两侧分别通向教学楼北楼与南楼（据官方平面图）。",
+      "tags": ["晨读", "社团活动", "大型活动", "中轴广场"],
+      "stats": [],
+      "sourceIds": ["campus-map", "sohu-guide"],
+      "confidence": "high",
+      "locationNote": "图书馆东侧、同力桥西侧，东方大道中轴线上；北临广场北路，南临广场南路（官方平面图）",
+      "tour": "从图书馆前走出来，眼前铺开的就是文源广场。清晨，这里是背书的回声；入夜，社团的灯光和笑声又把它点亮。站在广场中央回望图书馆，是感受校园中轴线的好角度。"
+    },
+    {
+      "id": "tongli-bridge",
+      "name": "同力桥",
+      "short": "同力桥",
+      "en": "Tongli Bridge",
+      "category": "景观水系",
+      "subtitle": "横跨汇源湖的中轴长桥",
+      "summary": "东方大道上的桥，横跨汇源湖，连接文源广场与东门。",
+      "description": "同力桥横跨汇源湖，是东方大道中轴线上的桥。2017年迎新攻略写它“无论从什么方向看都足够壮观”，桥边湖面波光、夏日荷花，不远处便是行政办公楼；2023年学校官方推文则说“同力桥见证莘莘学子成长成才”。官方平面图的配图里，白色桥塔与斜拉索在湖面上格外醒目。",
+      "tags": ["汇源湖", "中轴桥", "青春地标"],
+      "stats": [],
+      "sourceIds": ["campus-map", "sohu-guide", "baijiahao-2023", "pharmacy-2017"],
+      "confidence": "high",
+      "locationNote": "东方大道中轴线上，横跨汇源湖；西接文源广场，东通东门，东北侧为行政办公楼（官方平面图）",
+      "tour": "站在同力桥上，汇源湖的水面在脚下铺开，白色桥塔把斜拉索拉成一把扇面。桥的东北侧是行政办公楼，西望是图书馆与文源广场，东去不远就是东门。2017年的迎新攻略说，这是一座看一眼就能记住的桥。"
+    },
+    {
+      "id": "admin-office",
+      "name": "行政办公楼",
+      "short": "行政楼",
+      "en": "Administration Building",
+      "category": "生活服务",
+      "subtitle": "汇源湖东岸的行政中枢",
+      "summary": "汇源湖东侧、同力桥东北方的行政办公楼，中轴东段地标。",
+      "description": "行政办公楼位于汇源湖东侧、东环路以西，同力桥东北方，是校园中轴东段的重要建筑（官方平面图）。2017年药学院新生参观校园时曾经过这里，同年迎新攻略也写到了同力桥“不远处的行政楼”。",
+      "tags": ["行政办公", "同力桥", "汇源湖"],
+      "stats": [],
+      "sourceIds": ["campus-map", "pharmacy-2017", "sohu-guide"],
+      "confidence": "high",
+      "locationNote": "汇源湖东侧、东环路以西、同力桥东北方，东方大道北侧（官方平面图）",
+      "tour": "同力桥的东北侧，行政办公楼临湖而立。2017年新生参观校园时曾从这里经过，迎新攻略写它给湖光桥影添了一份肃穆。如今它仍是校园中轴东段醒目的建筑，也是辨认方向的好坐标。"
+    },
+    {
+      "id": "teaching-north",
+      "name": "教学楼（北楼）",
+      "short": "教学北楼",
+      "en": "Teaching Building (North)",
+      "category": "教学科研",
+      "subtitle": "文源广场北侧的课堂",
+      "summary": "文源广场北侧的教学楼，绝大多数课程的授课地点之一。",
+      "description": "教学楼（北楼）位于文源广场北侧、广场北路以北，与南侧的教学楼（南楼）共同承担绝大部分课程的教学任务（护理学院2022年迎新攻略）。2017年迎新攻略说，图书馆毗邻文源广场，南北两面是教学楼，下课铃响时图书馆门前常能看到赶着换教室的同学。",
+      "tags": ["教学", "课堂", "广场北路"],
+      "stats": [],
+      "sourceIds": ["campus-map", "nursing-guide", "sohu-guide", "lifesci-2017"],
+      "confidence": "high",
+      "locationNote": "文源广场北侧、广场北路以北（官方平面图）；与教学楼（南楼）隔广场相望",
+      "tour": "穿过文源广场往北，就是教学楼北楼。这里是绝大多数课程的上课地点，下课铃一响，走廊和广场上立刻热闹起来。站在广场北路上回头，能同时看到北楼、南楼与图书馆，校园的日常就在这三点之间流动。"
+    },
+    {
+      "id": "teaching-south",
+      "name": "教学楼（南楼）",
+      "short": "教学南楼",
+      "en": "Teaching Building (South)",
+      "category": "教学科研",
+      "subtitle": "泰山广场北侧的课堂",
+      "summary": "文源广场南侧的教学楼，与北楼隔广场相望。",
+      "description": "教学楼（南楼）位于文源广场南侧、广场南路以南，与教学楼（北楼）共同承担学校绝大部分课程（护理学院2022年迎新攻略）。由南楼再往南，是求知路与泰山广场，构成校园中轴南段的礼仪序列（官方平面图）。",
+      "tags": ["教学", "课堂", "泰山广场"],
+      "stats": [],
+      "sourceIds": ["campus-map", "nursing-guide", "sohu-guide", "lifesci-2017"],
+      "confidence": "high",
+      "locationNote": "文源广场南侧、广场南路以南，南临求知路与泰山广场（官方平面图）",
+      "tour": "文源广场往南，就是教学楼南楼。大多数课程都在南楼与北楼之间轮转，课间的人流会在广场上汇成一条河。再往南走，求知路尽头就是泰山广场，从教室到广场，只有几步路的距离。"
+    },
+    {
+      "id": "taishan-square",
+      "name": "泰山广场",
+      "short": "泰山广场",
+      "en": "Taishan Square",
+      "category": "门户空间",
+      "subtitle": "校园南端的礼仪广场",
+      "summary": "校园南端的礼仪广场，以对称布局收束中轴线。",
+      "description": "泰山广场位于校园中轴南端、教学楼（南楼）以南，北接求知路，南临南环路与凤翔河，是校园南侧的礼仪性开敞空间。官方平面图显示广场呈对称布局，中央设大型主题图案、两侧为弧形场地；其西、东两侧分别毗邻百草园与百花园。",
+      "tags": ["中轴南端", "礼仪广场", "对称布局"],
+      "stats": [],
+      "sourceIds": ["campus-map"],
+      "confidence": "high",
+      "locationNote": "教学楼（南楼）以南、求知路南端，南临南环路与凤翔河；西邻百草园、东邻百花园（官方平面图）",
+      "tour": "走到中轴最南端，视野忽然打开——这就是泰山广场。广场左右对称，中央的大型图案与两侧的弧形场地共同托起一种仪式感；再往南，凤翔河的水声隐约可闻。想拍一张端正的中轴对称构图，这里最合适。"
+    },
+    {
+      "id": "stadium",
+      "name": "体育场",
+      "short": "新体",
+      "en": "Stadium",
+      "category": "运动生活",
+      "subtitle": "东方大道南侧的运动主场",
+      "summary": "东方大道南侧的体育场，军训汇演与大型活动的主场。",
+      "description": "体育场位于校园东部、东方大道南侧，2017年迎新攻略称其为“新体育场”，由田径场、篮球场、足球场组成，是新生军训汇演和大型活动的主场；2022年攻略提到的“新体”即指此处。学校另有北操场（“老体”），占地约19,000平方米，2018年启动升级改造。官方平面图把东侧场地标为“体育场”、北侧场地标为“北操场”。",
+      "tags": ["田径场", "军训汇演", "夜跑", "新体"],
+      "stats": [],
+      "sourceIds": ["campus-map", "sohu-guide", "nursing-guide", "north-field"],
+      "confidence": "high",
+      "locationNote": "校园东部、东方大道南侧；北隔东方大道与草本植物区、大学生活动中心一带相望；医学影像博物馆在其东侧（官方平面图、博物馆官网）",
+      "tour": "东方大道南侧的红色跑道，就是被同学们称作“新体”的体育场。军训汇演、大型活动、夜晚的跑步打卡，都发生在这里。它和北边的北操场一东一北，撑起了山一大学子的运动日常。"
+    },
+    {
+      "id": "physics-lab",
+      "name": "物理实验楼",
+      "short": "物理实验楼",
+      "en": "Physics Laboratory Building",
+      "category": "教学科研",
+      "subtitle": "桃花岭公园西侧的教学实验楼",
+      "summary": "桃花岭公园西侧的实验楼，承担物理类实验教学。",
+      "description": "物理实验楼位于校园中西部、星祥路以北，东邻桃花岭公园，东南方向为图书馆（官方平面图）。护理学院2022年迎新攻略提到，物理实验楼与化学实验楼、放射楼、综合实验楼一起，满足不同专业学生的实验教学需求。",
+      "tags": ["实验教学", "桃花岭公园", "星祥路"],
+      "stats": [],
+      "sourceIds": ["campus-map", "nursing-guide", "lifesci-2017"],
+      "confidence": "high",
+      "locationNote": "星祥路以北、桃花岭公园西侧、图书馆西北方向（官方平面图）",
+      "tour": "沿星祥路往西，物理实验楼就在桃花岭公园的西侧。实验课的日子，走廊里常有抱着实验报告匆匆进出的同学。下课后不妨拐进旁边的桃花岭公园走一走，春天这里最值得绕一小段路。"
+    },
+    {
+      "id": "chemistry-lab",
+      "name": "化学实验楼",
+      "short": "化学实验楼",
+      "en": "Chemistry Laboratory Building",
+      "category": "教学科研",
+      "subtitle": "星祥路南侧的教学实验楼",
+      "summary": "星祥路南侧的实验楼，与物理实验楼分列路之南北。",
+      "description": "化学实验楼位于校园中西部、星祥路以南，北与物理实验楼隔路相望，东北方向为图书馆（官方平面图）。护理学院2022年迎新攻略将化学实验楼列为满足不同专业实验教学需求的楼宇之一。",
+      "tags": ["实验教学", "星祥路", "图书馆西侧"],
+      "stats": [],
+      "sourceIds": ["campus-map", "nursing-guide", "lifesci-2017"],
+      "confidence": "high",
+      "locationNote": "星祥路以南、图书馆西南方向，北与物理实验楼隔路相望（官方平面图）",
+      "tour": "星祥路把物理实验楼和化学实验楼分在南北两侧。化学实验楼离图书馆不远，做完实验往东北走几步，就能拐进书库和阅览区。对不少同学来说，这里大概是“白大褂与数据”最密集的地方之一。"
+    },
+    {
+      "id": "radiology-building",
+      "name": "放射楼",
+      "short": "放射楼",
+      "en": "Radiology Building",
+      "category": "教学科研",
+      "subtitle": "东门内侧的放射医学楼宇",
+      "summary": "东门内侧主干道旁，放射学院的办学楼宇。",
+      "description": "放射楼位于校园东部、东门内侧，从东门进入后沿主干道直行约100米右转即到（放射学院2025年校友返校指引）。2025年放射学院成立四十周年纪念活动的校友签到点设在放射楼前；学院官网标注地址为泰安市长城路619号。",
+      "tags": ["放射学院", "东门", "医学影像教育"],
+      "stats": [],
+      "sourceIds": ["campus-map", "rad-college-2025"],
+      "confidence": "high",
+      "locationNote": "校园东部、东门内侧；进东门沿主干道直行约100米右转（放射学院2025年指引）；官方平面图标注为“放射楼”",
+      "tour": "从东门进来，沿主干道走约一百米，右手边就是放射楼。这里是放射学院的办学楼宇；2025年学院成立四十周年时，校友们就在楼前签到。若对医学影像感兴趣，不妨把位于体育场东侧的医学影像博物馆也排进行程。"
+    },
+    {
+      "id": "international-center",
+      "name": "国际交流中心",
+      "short": "国际交流中心",
+      "en": "International Exchange Center",
+      "category": "生活服务",
+      "subtitle": "校园西南角的国际交流片区",
+      "summary": "校园西南角的国际交流中心，毗邻凤翔湖与凤凰坪公园。",
+      "description": "国际交流中心位于校园西南角、星祥路西段以南，北邻留学生公寓，东接凤凰坪公园，南侧与凤翔湖、凤翔河相近（官方平面图）。官方平面图将其标为“国际交流中心”，所在片区集中了留学生公寓、凤凰坪公园与凤翔桥等节点。",
+      "tags": ["国际交流", "留学生公寓", "凤凰坪公园", "凤翔湖"],
+      "stats": [],
+      "sourceIds": ["campus-map"],
+      "confidence": "medium",
+      "locationNote": "校园西南角、星祥路西段以南，北邻留学生公寓，东接凤凰坪公园（官方平面图）；具体功能与开放信息未见权威文字资料",
+      "tour": "导览走到校园西南角，节奏会慢下来。国际交流中心与留学生公寓、凤凰坪公园、凤翔湖为邻，凤翔桥就在不远处。傍晚沿湖走一圈，再回到中心区，是校园里一条安静的小环线。"
+    },
+    {
+      "id": "xiangshan-park",
+      "name": "香山公园",
+      "short": "香山",
+      "en": "Xiangshan Park",
+      "category": "景观水系",
+      "subtitle": "校园西北角的山林园景",
+      "summary": "西北角的山林公园，七星岩、飞来石、碧霞行宫散布其间。",
+      "description": "香山公园位于校园西北角，是依山就势的园林区域（官方平面图）。图中在此标注了香山公园、七星岩、飞来石、碧霞行宫、琉璃井、天池、烽火台、泰斗广场等园景节点，周围还有红叶林、雪峰林（白杨林）、栗子林等林地。这些名字带出浓浓的泰山文化意蕴，是本校区最有“山”味的一角。",
+      "tags": ["山林", "七星岩", "碧霞行宫", "红叶林"],
+      "stats": [],
+      "sourceIds": ["campus-map"],
+      "confidence": "medium",
+      "locationNote": "校园西北角，教师公寓以北、天源湖以西；官方平面图标注香山公园及七星岩、飞来石、碧霞行宫、琉璃井、天池、烽火台、泰斗广场等节点",
+      "tour": "校园西北角藏着一座“小山”。沿园路走，七星岩、飞来石、碧霞行宫、琉璃井、天池、烽火台一个个名字迎面而来，像把泰山的一角搬进了校园。清晨来读一会儿书，傍晚来走一圈，都是导览之外的好选择。"
+    },
+    {
+      "id": "medicinal-garden",
+      "name": "药用植物园",
+      "short": "药用植物园",
+      "en": "Medicinal Botanical Garden",
+      "category": "景观水系",
+      "subtitle": "药学院新生认识中草药的第一站",
+      "summary": "药学院新生参观过的药用植物园，草本与药材林木相映。",
+      "description": "药用植物园是校园里以药用植物为主题的教学与景观区域。2017年药学院新生入学教育曾组织参观，讲解员介绍了含羞草、益母草、地黄、红花、泰山参等中草药。官方平面图在校园东部标注了“草本植物”与“药材林”，但未直接标注“药用植物园”，其确切范围以现场标识为准。",
+      "tags": ["中草药", "教学实践", "药学院"],
+      "stats": [],
+      "sourceIds": ["pharmacy-2017", "campus-map"],
+      "confidence": "medium",
+      "locationNote": "校园东部、体育场北侧至放射楼一带的绿地（官方平面图标注“草本植物”“药材林”，未直接标注“药用植物园”）；具体范围待现场核实",
+      "tour": "对药学院新生来说，药用植物园是入学后认识校园的第一站。2017年的新生在这里听讲解员介绍含羞草、益母草、地黄、红花和泰山参。如今校园东部的“草本植物”与“药材林”一带最接近它的位置，具体边界请以现场标识为准。"
+    },
+    {
+      "id": "east-gate",
+      "name": "东门",
+      "short": "东门",
+      "en": "East Gate",
+      "category": "门户空间",
+      "subtitle": "东方大道的东端起点",
+      "summary": "东方大道东端的校门，迎新报到与访客入校的常用入口。",
+      "description": "东门位于东方大道东端，进入后正对东方大道中轴线，是2023年迎新报到时面向长城路校区开启的校门（药学院2023年开学攻略）。放射学院2025年校友返校指引也建议从东门入校，进门沿主干道直行约100米右转即到放射楼；官方平面图在此绘有环形入口广场。",
+      "tags": ["校门", "东方大道", "迎新报到"],
+      "stats": [],
+      "sourceIds": ["campus-map", "pharmacy-2023", "rad-college-2025"],
+      "confidence": "high",
+      "locationNote": "东方大道东端、校园东侧边界（官方平面图）；2023年迎新报到开启的校门（药学院2023攻略）；东门外为城市道路，校区门牌为长城路619号",
+      "tour": "从东门进校，东方大道笔直地铺向校园深处，同力桥、文源广场、图书馆依次在前方展开。2023年迎新时，新生们就是从这里走进校园的；放射楼离门只有约百米的距离。把它当作整趟导览的起点，最合适不过。"
+    },
+    {
+      "id": "north-gate",
+      "name": "北门",
+      "short": "北门",
+      "en": "North Gate",
+      "category": "门户空间",
+      "subtitle": "北侧生活区的日常入口",
+      "summary": "校园北侧的校门，附近有校医院，通向生活区。",
+      "description": "北门位于校园北侧，官方平面图未标注门址，具体位置以现场为准。2017年迎新攻略提到可从北门乘28路公交前往火车站；2022年护理学院攻略称校医院就在北门附近、距离宿舍区较近。",
+      "tags": ["校门", "生活区", "校医院"],
+      "stats": [],
+      "sourceIds": ["sohu-guide", "nursing-guide"],
+      "confidence": "medium",
+      "locationNote": "校园北侧，具体门址官方平面图未标注；2022年攻略称校医院在其附近（以现场为准）",
+      "tour": "北门一带是校园生活气息最浓的入口。2017年的迎新攻略教新生从这里坐28路去火车站；2022年的攻略则提醒，校医院就在北门附近。穿过这道门，宿舍、食堂和操场都不远，属于山一大的日常动线。"
+    },
+    {
+      "id": "dorm-zone",
+      "name": "学生宿舍区",
+      "short": "宿舍区",
+      "en": "Student Residence Area",
+      "category": "生活服务",
+      "subtitle": "北侧生活区的园林式宿舍组团",
+      "summary": "北侧生活区的宿舍组团，杏园、栗园、桂园等环绕其间。",
+      "description": "学生宿舍区主要分布在校园北侧生活区，官方平面图在此标注了杏园、栗园、桂园、松竹园、桃园、榴园等组团，以及研究生公寓、平安广场、后勤服务楼与北操场。2022年护理学院迎新攻略介绍，学生宿舍为四人寝、上床下桌，装有空调，配有阳台和共用卫生间。该配置为2022年信息，可能随楼栋与年份调整，请以学校最新安排为准。",
+      "tags": ["四人寝", "上床下桌", "空调", "北侧生活区"],
+      "stats": [
+        { "label": "每间住宿", "value": "4", "unit": "人" }
+      ],
+      "sourceIds": ["campus-map", "nursing-guide"],
+      "confidence": "medium",
+      "locationNote": "校园北侧生活区（官方平面图：杏园、栗园、桂园、松竹园、桃园、榴园及研究生公寓等）；西南侧另有教师公寓与留学生公寓",
+      "tour": "导览走到北侧生活区，节奏会慢下来。杏园、栗园、桂园、松竹园、桃园、榴园这些名字，串起同学们的宿舍日常。2022年的攻略里，四人寝、上床下桌、空调和阳台是当时的标配；当然，具体配置还要以学校最新安排为准。"
+    },
+    {
+      "id": "canteens",
+      "name": "校园食堂",
+      "short": "六大餐厅",
+      "en": "Campus Canteens",
+      "category": "生活服务",
+      "subtitle": "龙山厅、傲徕厅、凤凰厅、天烛厅、泰山厅、东岳厅",
+      "summary": "六个餐厅：龙山厅、傲徕厅、凤凰厅、天烛厅、泰山厅、东岳厅。",
+      "description": "学校共有六个食堂：龙山厅、傲徕厅、凤凰厅、天烛厅、泰山厅和东岳厅（2017年药学院新闻、2022年护理学院攻略）。官方平面图在北侧生活区标注了泰山厅与龙山厅，其余四处未见标注，具体落位以现场为准。2022年攻略称餐厅附近有水果店、理发店、修车铺和打印室，离宿舍较近，并可手机付款。",
+      "tags": ["六大餐厅", "手机支付", "生活区", "傲徕厅"],
+      "stats": [
+        { "label": "餐厅数量", "value": "6", "unit": "个" }
+      ],
+      "sourceIds": ["pharmacy-2017", "nursing-guide", "campus-map"],
+      "confidence": "medium",
+      "locationNote": "官方平面图标出泰山厅（北侧生活区，杏园与樱花西路之间）与龙山厅（东北部，紫薇园以北、近桃园/榴园）；其余四处（傲徕厅、凤凰厅、天烛厅、东岳厅）具体位置公开资料未标注",
+      "tour": "一日三餐是校园生活最实在的部分。山一大泰安校区有六个餐厅：龙山厅、傲徕厅、凤凰厅、天烛厅、泰山厅、东岳厅，2017年的迎新新闻就把它们一一列给新生。目前平面图上能明确找到的是泰山厅和龙山厅；其余几处，留给现场去发现吧。"
+    },
+    {
+      "id": "medical-imaging-museum",
+      "name": "医学影像博物馆",
+      "short": "影像博物馆",
+      "en": "Medical Imaging Museum",
+      "category": "图书文化",
+      "subtitle": "全国唯一的医学影像学专业博物馆",
+      "summary": "全国唯一的医学影像学专业博物馆，在新体育场东侧。",
+      "description": "医学影像博物馆始建于2005年，于当年10月20日放射学院成立20周年之际落成开放，是全国唯一一座医学影像学领域的专业性博物馆。馆舍占地2000平方米，收藏医学影像、放射治疗设备200余台套、文献资料1万余册、科普展板150余块，重要藏品包括国产第一代核磁共振成像装置、第一代头颅CT扫描成像装置等。博物馆官网标注地址为泰安市长城路616号新体育场东侧，开放时间9:00—17:00、16:30停止入馆，假期安排以公告为准。",
+      "tags": ["全国唯一", "2005年", "影像设备", "科普基地"],
+      "stats": [
+        { "label": "馆舍面积", "value": "2,000", "unit": "㎡" },
+        { "label": "藏品设备", "value": "200余", "unit": "台套" }
+      ],
+      "sourceIds": ["museum-intro", "museum-site", "sohu-guide"],
+      "confidence": "medium",
+      "locationNote": "新体育场（体育场）东侧，博物馆官网标注地址为“泰安市长城路616号”，与校区619号门牌不同；官方校园平面图未标注该馆，具体入口与校内路径以现场指引为准",
+      "tour": "体育场东侧，藏着全国唯一一座医学影像学领域的专业博物馆。2005年建馆，2000平方米的展厅里，国产第一代核磁共振、第一代头颅CT等200余台套设备，铺开影像技术的发展史。走进这里，像翻开一部立体的医学影像教科书。"
+    },
+    {
+      "id": "history-museum",
+      "name": "校史馆",
+      "short": "校史馆",
+      "en": "University History Museum",
+      "category": "图书文化",
+      "subtitle": "泰山脚下的一校史书",
+      "summary": "记录百年医脉的泰安校区校史馆，2014年初建、2020年升级。",
+      "description": "泰安长城路校区校史馆建筑面积1200平方米，2014年初建，2020年9月完成升级改造并对外开放，由泰山医学院展厅和山东第一医科大学展厅两部分组成。2020年升级后的展馆重点展示校（院）组建以来的发展成就；济南主校区另有2023年9月开馆的校史馆（展览面积3580平方米），两者不要混淆。泰安校区校史馆的具体楼宇在公开资料中未见明确说明，官方平面图也未标注，前往参观请以档案馆（校史馆）网站通知与现场指引为准。",
+      "tags": ["校史", "1200平方米", "2020年升级", "泰山医学院展厅"],
+      "stats": [
+        { "label": "建筑面积", "value": "1,200", "unit": "㎡" }
+      ],
+      "sourceIds": ["dag-intro", "dag-reopen", "dag-history"],
+      "confidence": "medium",
+      "locationNote": "位于泰安长城路校区内，具体楼宇公开资料未明确（档案馆简介与2020年开馆新闻均未标注楼名；官方平面图未标注）；济南主校区另有校史馆",
+      "tour": "校史馆是理解这所学校的入口。泰安校区校史馆2014年初建、2020年9月升级改造，1200平方米的展厅里，泰山医学院与山东第一医科大学两段历史在此交接。参观前请留意档案馆的开放通知；具体楼宇位置请以现场指引为准。"
+    },
+    {
+      "id": "student-center",
+      "name": "大学生活动中心",
+      "short": "大活",
+      "en": "Student Activity Center",
+      "category": "运动生活",
+      "subtitle": "会堂、风雨操场与社团空间",
+      "summary": "新体北面的活动中心：会堂、风雨操场、社团活动与一站式服务。",
+      "description": "大学生活动中心（基建项目名“大学生活动服务中心”）位于新体育场北面（2022年护理学院攻略），总建筑面积约1.5万平方米，主体4层，集会堂（3100平方米、可容纳1400人）、风雨操场（2800平方米，可设篮球场1个、羽毛球场2个、乒乓球场14个）、学生活动区（4900平方米）及辅助用房于一体（基建处校园规划）。2022年攻略介绍，这里可以打羽毛球、乒乓球，也可以做瑜伽、健美操，常有读书分享会与相声表演等活动。",
+      "tags": ["会堂", "风雨操场", "社团活动", "一站式服务"],
+      "stats": [
+        { "label": "总建筑面积", "value": "约15,000", "unit": "㎡" },
+        { "label": "会堂座位", "value": "1,400", "unit": "座" },
+        { "label": "主体层数", "value": "4", "unit": "层" }
+      ],
+      "sourceIds": ["nursing-guide", "student-center-plan", "construction-news"],
+      "confidence": "medium",
+      "locationNote": "新体育场（体育场）北面、东方大道北侧（护理学院2022攻略）；官方平面图该处标注为“草本植物”绿地，未标出该建筑，图面可能早于项目建成",
+      "tour": "新体育场北面，就是大学生活动中心。它不只是一座体育馆：会堂能坐1400人，风雨操场里可以打篮球、羽毛球、乒乓球，还有社团活动室和一站式服务大厅。读书分享会、相声表演和各类社团活动，常在这里轮番登场。"
+    },
+    {
+      "id": "university-hospital",
+      "name": "校医院",
+      "short": "校医院",
+      "en": "Campus Clinic",
+      "category": "生活服务",
+      "subtitle": "北门附近的校园医疗点",
+      "summary": "位于北门附近、距宿舍区较近的校医院。",
+      "description": "校医院位于学校北门附近、距离宿舍区较近（2022年护理学院迎新攻略），为师生提供校内就医便利。官方平面图未标注校医院，其具体楼宇、科室设置与门诊时间在公开资料中未见说明，如有就医需求请以学校最新指引与现场标识为准。",
+      "tags": ["北门", "校园医疗", "生活服务"],
+      "stats": [],
+      "sourceIds": ["nursing-guide", "campus-map"],
+      "confidence": "medium",
+      "locationNote": "校医院位于北门附近、距宿舍区较近（2022年攻略）；官方平面图未标注，具体楼宇与门址待核实",
+      "tour": "校医院在北门附近，离宿舍区不远——这是2022年迎新攻略给新生的提醒：身体不舒服，别硬扛，及时来这里就诊。它的具体楼宇在官方平面图上看不到，导览时把它当作一个方向提示就好；真正需要时，请以学校最新指引和现场标识为准。"
+    }
+  ],
+  "zones": [
+    {
+      "id": "axis-core",
+      "name": "中轴核心区",
+      "summary": "东方大道自东门向图书馆一线串起同力桥、文源广场与行政办公楼，是校园的礼仪与公共活动主轴。",
+      "landmarks": ["east-gate", "tongli-bridge", "admin-office", "wenyuan-plaza", "library"]
+    },
+    {
+      "id": "teaching",
+      "name": "教学科研区",
+      "summary": "图书馆南北两侧及西侧集中了教学楼、物理/化学实验楼与放射楼，承担主要课堂与实验教学。",
+      "landmarks": ["teaching-north", "teaching-south", "physics-lab", "chemistry-lab", "radiology-building"]
+    },
+    {
+      "id": "sports",
+      "name": "运动生活区",
+      "summary": "东方大道南侧的体育场与北侧的大学生活动中心，是军训、运动会、演出和社团活动的集中地。",
+      "landmarks": ["stadium", "student-center"]
+    },
+    {
+      "id": "north-living",
+      "name": "北侧生活区",
+      "summary": "杏园、栗园、桂园等组团与研究生公寓、平安广场、北操场、泰山厅、龙山厅共同构成日常生活的北片区。",
+      "landmarks": ["north-gate", "dorm-zone", "canteens", "university-hospital"]
+    },
+    {
+      "id": "south-ceremony",
+      "name": "南侧礼仪区",
+      "summary": "教学楼南楼以南，求知路与泰山广场沿中轴收束，百草园、百花园分列东西。",
+      "landmarks": ["taishan-square"]
+    },
+    {
+      "id": "west-landscape",
+      "name": "西侧山林与交流区",
+      "summary": "西北角为香山公园山林园景，西南角为国际交流中心、留学生公寓与凤凰坪公园，校园西侧由星祥路串联。",
+      "landmarks": ["xiangshan-park", "international-center"]
+    },
+    {
+      "id": "east-garden",
+      "name": "东侧药用植物区",
+      "summary": "体育场以北、放射楼周边分布草本植物与药材林，是药用植物园相关教学景观的所在区域。",
+      "landmarks": ["medicinal-garden"]
+    },
+    {
+      "id": "culture",
+      "name": "文化场馆",
+      "summary": "医学影像博物馆与校史馆分别讲述影像技术史与学校百年医脉，是校园研学和校史教育的核心场馆。",
+      "landmarks": ["medical-imaging-museum", "history-museum"]
+    }
+  ]
+}

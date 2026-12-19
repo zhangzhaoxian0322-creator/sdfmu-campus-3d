@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长城路校区 · 实景核对台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#1e3935;font:15px/1.65 "Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent}button:hover,a:hover{color:#a75920}button:focus-visible,a:focus-visible{outline:2px solid #ce843c;outline-offset:-2px}
+header{background:#123d35;color:#f9f7eb;display:flex;align-items:center;justify-content:space-between;padding:21px 4.5%;gap:16px}header b{font:600 21px/1.4 "Microsoft YaHei";letter-spacing:.06em}header span{color:#eccf99;font-size:13px;letter-spacing:.05em}header small{font-size:11px;letter-spacing:.16em}main{display:grid;grid-template-columns:254px minmax(0,1fr);max-width:1550px;width:91%;margin:30px auto;gap:3.5%}aside{position:sticky;top:18px;align-self:start}#list{overflow-y:auto;max-height:calc(100vh - 255px);padding-right:8px;scrollbar-width:thin}#list button{display:flex;text-align:left;width:100%;align-items:center;padding:11px 10px;border-bottom:1px solid #dae1d9;gap:10px;font-size:14px}#list button[aria-pressed=true]{color:#fff;background:#146451;border-radius:7px}#list button[aria-pressed=true] small{color:#e1eddc}#list em{font:12px Consolas;color:#8a9e91}#list small{margin-left:auto;color:#657d72;font:12px Consolas}input,select{background:#fff;border:1px solid #ccd7cc;border-radius:7px;padding:8px 12px;width:100%;margin-bottom:9px}select{font-size:13px}article{min-width:0}h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.4;letter-spacing:.03em}h2{font-size:18px;letter-spacing:.04em}h3{font-size:16px}small,.note{font-size:13px;color:#587064}.num{font:600 12px Consolas;color:#a4bdaf;letter-spacing:.1em}.heading,.row,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.heading{margin-bottom:18px}.hero{display:grid;grid-template-columns:1.25fr 1fr;background:#e3ebe1;border-radius:13px;overflow:hidden;margin:10px 0 20px}.hero.solo{display:block}figure{margin:0;position:relative;min-height:205px;background:#0c312e}figure img{width:100%;height:100%;position:absolute;object-fit:cover}figcaption{position:absolute;bottom:9px;left:10px;background:#122e29d9;color:white;border-radius:5px;padding:3px 9px;font-size:12px}#zoom{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
+.task{padding:21px;display:flex;flex-direction:column;justify-content:center;gap:9px}.task b{font-size:17px;font-weight:600;line-height:1.58}.task small{color:#246455}.skip{color:#914321;font-size:13px}.btn{border:1px solid #a7bfaf;padding:6px 13px;background:white;border-radius:6px;font-size:13px}.act{background:#155846;color:white;border-color:#155846}.act:hover{color:#ffdec2}#count{font-size:14px}.sheet{margin-top:13px;background:#fff;border:1px solid #dce2d8;border-radius:10px;overflow:hidden}.item{padding:15px 20px;border-bottom:1px solid #dfe7df}.item:last-child{border-bottom:0}.item p{margin:7px 0}.tag{display:inline-block;font-size:12px;background:#dcebe1;color:#165442;padding:3px 9px;border-radius:4px;margin-right:9px;vertical-align:1px}.B{background:#e1ebf5;color:#2f5877}.C{background:#f6e9ce;color:#905320}.D{background:#eeeae6;color:#785c53}.for{color:#116751}.sources{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}.sources button{font:12px Consolas;padding:4px 8px;background:#f1f4ee;color:#496059;border-radius:4px}.sources button:hover{text-decoration:underline}.foot{margin:24px 0;color:#6a7870;font-size:12px}.badge{font-size:13px;color:#845630}a{color:#116751}dialog{color:inherit;max-width:min(90vw,720px);max-height:88vh;border:0;border-radius:13px;padding:24px}dialog::backdrop{background:#082725a8}dialog p{margin:9px 0}dialog.preview{max-width:94vw;padding:12px}dialog img{display:block;max-width:100%;max-height:74vh;margin-top:10px}#mobile{display:none}#panel{min-width:0}#hint{font-size:12px;margin-top:12px}#modalContent{overflow-wrap:anywhere}
+@media(max-width:990px){main{grid-template-columns:202px minmax(0,1fr)}.hero{grid-template-columns:1fr}.hero figure{aspect-ratio:16/9;min-height:0}.task{padding:16px}header small{display:none}}
+@media(max-width:730px){header{padding:15px 5%;align-items:start;flex-direction:column;gap:3px}header b{font-size:18px}header span{font-size:12px}main{display:block;margin-top:15px}aside{position:static}#list,#query,#filter,#hint{display:none}#mobile{display:block;padding:11px;font-size:15px}.heading{margin:8px 0 10px}h1{font-size:23px}.item{padding:13px}.btn{padding:6px 10px}.task b{font-size:15px}.note{font-size:12px}body{font-size:14px}dialog{width:93vw;max-width:93vw;padding:18px}}
+</style>
+<header><div><b>长城路校区　/　实景核对台</b>　<small>V6　FIELD NOTES</small></div><span id="summary"></span></header>
+<main><aside><input id="query" type="search" aria-label="搜索地标" placeholder="搜索地标或编号"><select id="filter" aria-label="筛选地标"><option value="any">全部地标</option><option value="seen">已有街景参考</option><option value="new">待观察</option><option value="first">第一批 · 核心建筑</option></select><div id="list"></div><select id="mobile" aria-label="选择地标"></select><p id="hint">右侧数字：已看 / 视角上限<br>同一画面跨档案引用只计一次。</p></aside>
+<article><div id="panel"></div><div class="foot">本机参考 · 非官方、非测绘。所示图片均为 V5 三维渲染，不是腾讯街景。<br>观察日期不等于拍摄日期；未显示的采集年份记为未知。点击依据编号可查出处。</div></article></main>
+<dialog id="modal"><div class="row"><h2 id="mTitle"></h2><button class="btn" id="close">关闭 ×</button></div><div id="modalContent"></div></dialog>
+<script>
+const {cards,refs,parts,images}=__REGISTER__;
+const $=s=>document.querySelector(s),html=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const grades={A:'多方一致',B:'单一清晰依据',C:'有依据推断',D:'未核实'};
+let current=cards.find(c=>c.编号===location.hash.slice(1))||cards[0],only=false;
+const total=cards.reduce((t,c)=>t+c.有效视角.length,0);
+$('#summary').textContent=cards.length+' 处地标　·　'+total+' 个有效参考视角　·　基线 V5';
+const ids=arr=>'<div class="sources">'+arr.map(id=>'<button data-source="'+html(id)+'">'+html(id)+' ↗</button>').join('')+'</div>';
+const label=f=>'<span class="tag '+f.等级+'">'+f.等级+' · '+grades[f.等级]+'</span>';
+const cardName=c=>html(c.名称)+'　'+c.有效视角.length+' / '+c.视角上限;
+$('#mobile').innerHTML=cards.map(c=>'<option value="'+html(c.编号)+'">'+cardName(c)+'</option>').join('');
+function list(){
+ const text=$('#query').value.trim().toLowerCase(),mode=$('#filter').value;
+ $('#list').innerHTML=cards.map((c,i)=>{
+ const n=c.有效视角.length;
+ if(!(c.名称+c.编号+c.类别).toLowerCase().includes(text)||mode==='new'&&n||mode==='seen'&&!n||mode==='first'&&c.批次!==1)return '';
+ return '<button data-id="'+html(c.编号)+'" aria-pressed="'+(c===current)+'"><em>'+String(i+1).padStart(2,'0')+'</em>'+html(c.名称)+'<small>'+n+' / '+c.视角上限+'</small></button>'}).join('')||'<p class="note">没有匹配的地标。</p>';
+}
+function render(){
+ const c=current,v=c.有效视角.length,im=images[c.参考机位],risk=c.禁入范围,items=c.特征.filter(f=>!only||f.优先==='P0').sort((a,b)=>a.优先.localeCompare(b.优先));
+ $('#mobile').value=c.编号;list()
+ $('#panel').innerHTML='<div class="heading"><div><small>第 '+c.批次+' 批　/　'+html(c.类别)+'　·　'+html(c.编号)+'</small><h1>'+html(c.名称)+'</h1></div><div class="actions"><button id="parts" class="btn">公共构件</button><button id="brief" class="btn act">查看精简任务单</button></div></div>'+
+ '<div class="hero '+(!im?'solo':'')+'">'+(im?'<figure><img src="'+im+'" alt="V5 参考渲染"><figcaption>V5 渲染 · 点击放大</figcaption><button id="zoom" aria-label="放大 V5 渲染"></button></figure>':'')+
+ '<div class="task"><small>'+html(c.候选观察点)+'</small><b>'+html(v>=c.视角上限?'已达视角上限，先复核现有资料。':c.下次只查)+'</b><span class="note">有效视角 '+v+' / '+c.视角上限+'　'+(v?'已观察 · 非整栋确认':'暂无街景记录')+'</span>'+
+ (risk.length?'<div class="skip">街景不可达，跳过：'+html(risk.join('、'))+'</div>':'')+ids(c.有效视角)+'</div></div>'+
+ '<div class="row"><h2>实景依据与模型差异 <span id="count">/ '+items.length+'</span></h2><button class="btn" id="priority">'+(only?'恢复全部':'仅看 P0')+'</button></div>'+
+ '<div class="sheet">'+(items.map(f=>'<section class="item"><div class="row"><h3>'+label(f)+html(f.项目)+'</h3><span class="badge">'+f.优先+'</span></div><p>'+html(f.所见)+'</p><p class="note">V5　'+html(f.V5)+'</p><div class="for">建议　'+html(f.建议)+'</div>'+ids(f.依据)+'</section>').join('')||'<section class="item">'+(only?'暂无 P0 项。':'待现场观察；不把原模型当作实景依据。')+'</section>')+'</div>'
+}
+function show(title,content,preview=false){
+ $('#mTitle').textContent=title;$('#modalContent').innerHTML=content;$('#modal').classList.toggle('preview',preview);
+ if(!$('#modal').open)$('#modal').showModal();$('#modal').scrollTop=0
+}
+function select(id){current=cards.find(c=>c.编号===id)||cards[0];only=false;render();location.hash=current.编号;window.scrollTo(0,0)}
+$('#query').oninput=list;$('#filter').onchange=list;$('#mobile').onchange=e=>select(e.target.value)
+window.onhashchange=()=>{const c=cards.find(c=>c.编号===location.hash.slice(1));if(c&&c!==current){current=c;only=false;render()}}
+document.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;const c=current,id=b.dataset.source;
+ if(b.dataset.id)select(b.dataset.id)
+ if(b.id==='close')$('#modal').close()
+ if(b.id==='priority'){only=!only;render()}
+ if(b.id==='zoom')show(c.名称+' · V5 三维渲染','<img src="'+images[c.参考机位]+'" alt="模型渲染">',true)
+ if(b.id==='brief')show('精简任务单','<p>'+html(c.名称+' / '+c.模型版本+' / '+c.候选观察点)+'</p><p>'+html(c.下次只查)+'</p><p>最多再看 '+(c.视角上限-c.有效视角.length)+' 个有效视角；连续两个视角无新增则停止。</p><p class="skip">'+(c.禁入范围.length?'跳过：'+html(c.禁入范围.join('、')):'')+'</p>'+c.特征.map(f=>'<p>'+label(f)+html(f.项目+'：'+f.建议)+'</p>').join(''))
+ if(b.id==='parts')show('公共构件 · 适用边界',Object.entries(parts).map(([n,items])=>items.map(f=>'<section class="item"><h3>'+label(f)+html(n+' / '+f.名称)+'</h3><p>'+html(f.表现)+'</p><p class="note">不可泛化：'+html(f.不可泛化)+'</p>'+ids(f.依据)+'</section>').join('')).join(''))
+ if(id){let r=refs[id];show(id+' · '+r.类型,'<p><b>'+html(r.来源)+'</b></p><p>'+html(r.位置)+'</p><p>方向：'+html(r.方向)+'</p><p>观察日期：'+html(r.观察日期||'未记录')+'　采集年份：'+html(r.采集年份||'未知')+'</p><p class="note">'+html(r.说明||'')+'</p>'+(r.网址?'<a href="'+html(r.网址)+'" target="_blank" rel="noopener noreferrer">联网查看参考资料 ↗</a>':''))}
+}
+render()
+</script></html>

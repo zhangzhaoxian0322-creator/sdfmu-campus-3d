@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#071b1c" />
+    <title>山一大 · 长城路校区数字孪生 | 山东第一医科大学泰安长城路校区</title>
+    <meta
+      name="description"
+      content="山东第一医科大学泰安长城路校区校园数字孪生演示项目：三维校园建模、地标导览、运行态势与校园平面图，基于公开资料构建。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/assets/campus-map.jpg" />
+  </head>
+  <body>
+    <!-- icon sprite -->
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2"/></symbol>
+      <symbol id="i-water" viewBox="0 0 24 24"><path d="M3 9c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2M3 14c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2M3 19c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 5 8 5 15c0 2 .8 3.6 2 4.8C11 17 15 12 17 6"/><path d="M4 21c1.5-5 5-9 10-12"/></symbol>
+      <symbol id="i-road" viewBox="0 0 24 24"><path d="M7 21 10 3M17 21 14 3M12 6v2M12 11v2M12 16v2"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8-9-9Z"/><circle cx="8" cy="8.5" r="1.3"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.4-3.7 2.8-5.6 6.2-5.6s5.8 1.9 6.2 5.6"/><circle cx="17.4" cy="9.2" r="2.4"/><path d="M15.6 14.7c3.4-.4 5.3 1.4 5.7 4.6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9.5 20v-5h5v5"/></symbol>
+      <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6ZM9 4v14M15 6v14"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.8 4.2 9.4 4.4 12 6c2.6-1.6 5.2-1.8 8-.5v13c-2.8-1.3-5.4-1.1-8 .5-2.6-1.6-5.2-1.8-8-.5v-13Z"/><path d="M12 6v13"/></symbol>
+      <symbol id="i-grad" viewBox="0 0 24 24"><path d="m3 9 9-4 9 4-9 4-9-4Z"/><path d="M6 11v5c2.2 1.8 4.2 2.6 6 2.6s3.8-.8 6-2.6v-5M21 9v5"/></symbol>
+      <symbol id="i-sport" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.6 3 2.6 6.6 0 9s-2.6 6 0 9M3 12h18M5 6.5c3.4.8 5.2 2.7 5.2 5.5S8.4 16.7 5 17.5M19 6.5c-3.4.8-5.2 2.7-5.2 5.5s1.8 4.7 5.2 5.5"/></symbol>
+      <symbol id="i-gate" viewBox="0 0 24 24"><path d="M4 21V8h16v13M8 21V8M16 21V8M4 8h16M7 21v-5h10v5"/></symbol>
+      <symbol id="i-food" viewBox="0 0 24 24"><path d="M5 3v8a2.5 2.5 0 0 0 5 0V3M7.5 11v10M15 3c-1.6 1.3-2.4 3.2-2.4 5.8 0 1.7.8 2.7 2.4 3.1V21M15 3c1.6 1.3 2.4 3.2 2.4 5.8 0 1.7-.8 2.7-2.4 3.1"/></symbol>
+      <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M4 21V7h16v14M9 21v-5h6v5"/><path d="M12 9v5M9.5 11.5h5"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4V8Z"/><path d="M9 8v8M15 8v8"/></symbol>
+    </svg>
+
+    <div id="app" class="app">
+      <div id="scene-container" class="scene-container"></div>
+      <div class="scene-wash" aria-hidden="true"></div>
+      <div class="scene-grain" aria-hidden="true"></div>
+      <div id="labels-root" class="labels-root" aria-label="场景标注"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" id="brand-home" aria-label="返回校园总览">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30.5" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+              <circle cx="32" cy="32" r="25.5" stroke="currentColor" stroke-width=".7" opacity=".28"/>
+              <path d="M9 41.5 23.5 20l7.5 11 6.5-8.5L55 41.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 34v12M26 40h12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M8 48.5h48" stroke="currentColor" stroke-width=".9" opacity=".55"/>
+              <circle cx="32" cy="32" r="30.5" stroke="currentColor" stroke-width=".7" stroke-dasharray="1.5 5.2" opacity=".5"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">SHANDONG FIRST MEDICAL UNIVERSITY <i></i> TAI'AN · CHANGCHENG RD.</span>
+            <span class="brand__title">山一大 <em>·</em> 长城路校区数字孪生</span>
+          </span>
+        </a>
+
+        <nav class="topnav" aria-label="主导航">
+          <button class="topnav__item is-active" data-nav="overview" type="button">校园总览</button>
+          <button class="topnav__item" data-nav="tour" type="button">地标漫游</button>
+          <button class="topnav__item" data-nav="ops" type="button">运行态势</button>
+          <button class="topnav__item" data-nav="atlas" type="button">校园地图</button>
+          <button class="topnav__item" data-nav="about" type="button">数据说明</button>
+        </nav>
+
+        <div class="topbar__meta">
+          <div class="clock" aria-label="当前时间">
+            <span id="clock-date">2026.12.16 周三</span>
+            <strong id="clock-time">16:21:00</strong>
+          </div>
+          <span class="demo-badge"><i></i>DEMO</span>
+        </div>
+      </header>
+
+      <!-- 探索 / 图层 -->
+      <aside class="explorer glass-panel" id="explorer" aria-label="校园探索与空间图层">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">EXPLORE THE CAMPUS</span>
+            <h2>探索校园</h2>
+          </div>
+          <span class="panel-count" id="poi-count">22 处地标</span>
+        </div>
+
+        <label class="search" for="poi-search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="poi-search" type="search" placeholder="搜索地标、建筑或景观…" autocomplete="off" spellcheck="false" />
+          <kbd>/</kbd>
+        </label>
+
+        <div class="chips" id="category-chips" role="group" aria-label="按类别筛选"></div>
+
+        <div class="poi-list" id="poi-list" role="list" aria-label="地标列表"></div>
+
+        <div class="explorer-section">
+          <div class="section-title"><span>空间图层</span><span class="eyebrow">LAYERS</span></div>
+          <div class="layer-grid" id="layer-toggles" role="group" aria-label="空间图层开关">
+            <button class="layer-toggle is-on" data-layer="buildings" type="button" aria-pressed="true"><svg class="icon"><use href="#i-building"></use></svg><span>建筑</span></button>
+            <button class="layer-toggle is-on" data-layer="lakes" type="button" aria-pressed="true"><svg class="icon"><use href="#i-water"></use></svg><span>水系</span></button>
+            <button class="layer-toggle is-on" data-layer="green" type="button" aria-pressed="true"><svg class="icon"><use href="#i-leaf"></use></svg><span>绿地</span></button>
+            <button class="layer-toggle is-on" data-layer="roads" type="button" aria-pressed="true"><svg class="icon"><use href="#i-road"></use></svg><span>道路</span></button>
+            <button class="layer-toggle is-on" data-layer="labels" type="button" aria-pressed="true"><svg class="icon"><use href="#i-tag"></use></svg><span>标注</span></button>
+            <button class="layer-toggle" data-layer="overlay" type="button" aria-pressed="false"><svg class="icon"><use href="#i-people"></use></svg><span>人流叠加</span></button>
+            <button class="layer-toggle layer-toggle--wide" data-layer="map" type="button" aria-pressed="false" title="将官方迎新平面图按同一坐标换算半透明叠合在场景地面，便于逐项核对布局"><svg class="icon"><use href="#i-map"></use></svg><span>地图叠合 · 对照官方底图</span></button>
+          </div>
+          <p class="layer-note">注：人流光点为演示数据叠加，非实时客流；地图叠合为官方平面图按同一坐标换算的地面参考层，仅作布局对照。</p>
+        </div>
+
+        <button class="explorer-collapse" id="explorer-collapse" type="button">
+          <span>收起面板</span><svg class="icon"><use href="#i-prev"></use></svg>
+        </button>
+      </aside>
+
+      <button class="explorer-fab glass-panel" id="explorer-fab" type="button" aria-label="打开探索面板">
+        <svg class="icon"><use href="#i-compass"></use></svg><span>探索校园</span>
+      </button>
+
+      <!-- 校园速览 -->
+      <section class="brief-card glass-panel" id="brief-card" aria-label="校园速览">
+        <div class="brief-card__head">
+          <span class="eyebrow">CAMPUS BRIEF</span>
+          <span class="mini-pill"><svg class="icon"><use href="#i-pin"></use></svg>泰安 · 泰山脚下</span>
+        </div>
+        <div class="brief-card__motto">跬步千里<span>·</span>止于至善</div>
+        <p class="brief-card__sub">山东第一医科大学泰安长城路校区<br />山东省泰安市岱岳区长城路 619 号</p>
+        <div class="brief-card__stats">
+          <div><strong>1915</strong><span>办学历史起点</span></div>
+          <div><strong>37,017<em>㎡</em></strong><span>泰山图书馆</span></div>
+          <div><strong>6<em>座</em></strong><span>校园餐厅</span></div>
+        </div>
+        <button class="brief-card__live" id="brief-live" type="button">
+          <span class="live-dot"></span><span>演示态势 · 在园峰值 <b>10,963</b> 人</span><span class="arrow">→</span>
+        </button>
+        <p class="brief-card__foot">校训与核心数据来自学校官网等公开资料；运行数字为模拟演示。</p>
+      </section>
+
+      <!-- 地标详情 -->
+      <aside class="detail glass-panel" id="detail" aria-label="地标详情" hidden></aside>
+
+      <!-- 视角工具 -->
+      <div class="view-controls" id="view-controls" aria-label="视角工具">
+        <button class="compass" id="compass-btn" type="button" aria-label="复位到正北视角" title="复位到正北视角">
+          <span class="compass__n">N</span>
+          <span class="compass__rose" id="compass-rose">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 5 29.4 24 24 21.4 18.6 24 24 5Z" fill="currentColor"/>
+              <path d="M24 43 18.6 24 24 26.6 29.4 24 24 43Z" fill="currentColor" opacity=".28"/>
+              <circle cx="24" cy="24" r="2.1" fill="var(--ink, #071b1c)"/>
+            </svg>
+          </span>
+        </button>
+        <div class="view-controls__stack">
+          <button class="icon-btn" id="btn-zoom-in" type="button" aria-label="放大" title="放大"><svg class="icon"><use href="#i-plus"></use></svg></button>
+          <button class="icon-btn" id="btn-zoom-out" type="button" aria-label="缩小" title="缩小"><svg class="icon"><use href="#i-minus"></use></svg></button>
+          <button class="icon-btn" id="btn-reset" type="button" aria-label="复位视角" title="复位视角 (R)"><svg class="icon"><use href="#i-home"></use></svg></button>
+          <button class="icon-btn" id="btn-fullscreen" type="button" aria-label="全屏" title="全屏"><svg class="icon"><use href="#i-fullscreen"></use></svg></button>
+        </div>
+      </div>
+
+      <div class="stage-hint" id="stage-hint">
+        <span class="mouse-ico" aria-hidden="true"></span>
+        拖拽旋转<span>·</span>滚轮缩放<span>·</span>右键平移<span>·</span>点击建筑查看详情
+      </div>
+      <div class="credit-line">
+        <span>山东第一医科大学 · 泰安长城路校区</span><i></i><span>示意模型 · 非测绘成果</span>
+      </div>
+
+      <!-- 时间与快捷控制 -->
+      <footer class="dock glass-panel" id="dock" aria-label="场景光照与视角控制">
+        <div class="dock__time">
+          <span class="dock__sun" id="time-icon" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></span>
+          <div class="dock__readout">
+            <span>场景光照 <i>LIGHT</i></span>
+            <strong id="time-readout">16:21</strong>
+          </div>
+          <div class="dock__slider">
+            <input id="time-slider" type="range" min="6" max="22" step="0.05" value="16.35" aria-label="场景光照时间，6点到22点" />
+            <div class="dock__ticks"><span>06:00</span><span>12:00</span><span>18:00</span><span>22:00</span></div>
+          </div>
+          <div class="time-presets" id="time-presets" role="group" aria-label="光照时段预设">
+            <button type="button" data-hour="7.2">晨</button>
+            <button type="button" data-hour="12.5">午</button>
+            <button type="button" data-hour="16.8">昏</button>
+            <button type="button" data-hour="20.0">夜</button>
+          </div>
+        </div>
+        <span class="dock__divider" aria-hidden="true"></span>
+        <div class="dock__actions">
+          <button class="pill-btn" id="btn-orbit" type="button" aria-pressed="false"><svg class="icon"><use href="#i-orbit"></use></svg><span>环绕</span></button>
+          <button class="pill-btn" id="btn-overview" type="button"><svg class="icon"><use href="#i-compass"></use></svg><span>总览</span></button>
+        </div>
+      </footer>
+
+      <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+
+      <!-- 导览模式 -->
+      <section class="tour-ui glass-panel" id="tour-ui" aria-label="地标漫游" hidden>
+        <div class="tour-ui__top">
+          <span class="eyebrow">GUIDED TOUR <i>·</i> 地标漫游</span>
+          <span class="tour-ui__step"><b id="tour-index">01</b><span>/ 08</span></span>
+        </div>
+        <div class="tour-ui__main">
+          <div class="tour-ui__copy">
+            <span class="cat-tag" id="tour-cat">门户空间</span>
+            <h3 id="tour-title">东门</h3>
+            <p id="tour-desc"></p>
+          </div>
+          <div class="tour-ui__side">
+            <div class="tour-dots" id="tour-dots" role="tablist" aria-label="导览站点"></div>
+            <div class="tour-ui__controls">
+              <button class="icon-btn icon-btn--dark" id="tour-prev" type="button" aria-label="上一站"><svg class="icon"><use href="#i-prev"></use></svg></button>
+              <button class="tour-play" id="tour-toggle" type="button" aria-label="暂停导览"><svg class="icon"><use href="#i-pause"></use></svg></button>
+              <button class="icon-btn icon-btn--dark" id="tour-next" type="button" aria-label="下一站"><svg class="icon"><use href="#i-next"></use></svg></button>
+              <button class="tour-exit" id="tour-exit" type="button">退出导览</button>
+            </div>
+          </div>
+        </div>
+        <div class="tour-ui__progress"><span id="tour-progress"></span></div>
+      </section>
+
+      <!-- 校园平面图 -->
+      <div class="modal-backdrop" id="atlas-modal" hidden>
+        <div class="atlas" role="dialog" aria-modal="true" aria-labelledby="atlas-title">
+          <header class="atlas__head">
+            <div class="atlas__title">
+              <span class="eyebrow">CAMPUS ATLAS <i>·</i> 官方平面示意图</span>
+              <h2 id="atlas-title">山东第一医科大学（泰安长城路校区）校园地图</h2>
+            </div>
+            <div class="atlas__head-right">
+              <span class="mini-pill mini-pill--paper"><svg class="icon"><use href="#i-pin"></use></svg>长城路 619 号</span>
+              <button class="icon-btn icon-btn--paper" data-close-atlas type="button" aria-label="关闭校园地图"><svg class="icon"><use href="#i-close"></use></svg></button>
+            </div>
+          </header>
+          <div class="atlas__body">
+            <div class="atlas__map">
+              <div class="atlas__canvas" id="atlas-canvas">
+                <img id="atlas-img" src="/assets/campus-map.jpg" alt="山东第一医科大学泰安长城路校区官方校园平面示意图" draggable="false" />
+                <div class="atlas__spots" id="atlas-spots"></div>
+              </div>
+              <div class="atlas__legend">
+                <span><i class="legend-dot legend-dot--culture"></i>图书文化</span>
+                <span><i class="legend-dot legend-dot--academic"></i>教学科研</span>
+                <span><i class="legend-dot legend-dot--life"></i>生活服务</span>
+                <span><i class="legend-dot legend-dot--sport"></i>运动生活</span>
+                <span><i class="legend-dot legend-dot--landscape"></i>景观水系</span>
+                <span><i class="legend-dot legend-dot--gate"></i>门户空间</span>
+                <em>点击光点，三维场景同步定位</em>
+              </div>
+            </div>
+            <aside class="atlas__side">
+              <div class="atlas__side-head">
+                <span class="eyebrow">INDEX</span>
+                <h3>地标索引</h3>
+                <p>平面图来自学校迎新系统；三维模型以此平面图为骨架，并对照 Apple Maps 卫星影像校正了图书馆朝东入口、体育场、宿舍区与东侧林带等方位。部分未标注场馆的点位为推断示意。</p>
+              </div>
+              <div class="atlas__list" id="atlas-list"></div>
+              <div class="atlas__source">
+                <span>图源</span>
+                <a href="https://www.sdfmu.edu.cn/yingxin/images/campus_map2.jpg" target="_blank" rel="noopener noreferrer">山东第一医科大学迎新系统 · 泰安校区地图</a>
+                <button class="text-btn" id="atlas-full-link" type="button">查看原图 <svg class="icon"><use href="#i-arrow"></use></svg></button>
+              </div>
+            </aside>
+          </div>
+          <footer class="atlas__foot">
+            <span><svg class="icon"><use href="#i-info"></use></svg>官方平面图未标注的场馆（校医院、校史馆、影像博物馆等）与部分后勤设施，三维点位为示意，不作为导航依据。图层“地图叠合”可在三维场景中对照官方底图。</span>
+          </footer>
+        </div>
+      </div>
+
+      <!-- 数据说明 -->
+      <div class="modal-backdrop" id="about-modal" hidden>
+        <div class="about" role="dialog" aria-modal="true" aria-labelledby="about-title">
+          <header class="about__head">
+            <div>
+              <span class="eyebrow">PROJECT DOSSIER <i>·</i> 项目档案</span>
+              <h2 id="about-title">数据说明与公开来源</h2>
+            </div>
+            <button class="icon-btn icon-btn--paper" data-close-about type="button" aria-label="关闭数据说明"><svg class="icon"><use href="#i-close"></use></svg></button>
+          </header>
+          <div class="about__body">
+            <div class="about__lead">
+              <div class="about__motto">跬步千里<span>·</span>止于至善</div>
+              <p id="about-disclaimer"></p>
+            </div>
+            <div class="about__grid">
+              <article>
+                <span class="about__num">01</span>
+                <h3>项目定位</h3>
+                <p>这是一个面向校园认知与展示的<b>网页数字孪生演示项目</b>。它不是学校官方系统，也不接入真实物联网数据；运行态势、人流光点与部分环境指标均为前端模拟，用于演示“三维空间 + 运行数据 + 导览叙事”的联动方式。</p>
+              </article>
+              <article>
+                <span class="about__num">02</span>
+                <h3>三维模型</h3>
+                <p>场景以官方《泰安长城路校区校园地图》为骨架，并对照 Apple Maps 卫星影像校正了图书馆、体育场、宿舍区、水系与道路的相对方位和周边绿化；<b>图书馆主入口按实际朝东</b>，正对文源广场、东方大道与东门。建筑体量、立面细节、色彩与植被仍为程序化艺术再创作，<b>不是测绘级实景还原</b>；未标注或资料不足的场馆以示意点位呈现。图层面板中的“地图叠合”可把官方底图按同一坐标换算叠合在地面，方便对照。</p>
+              </article>
+              <article>
+                <span class="about__num">03</span>
+                <h3>数据口径</h3>
+                <p>文字与统计数字取自学校官网、图书馆、学院迎新攻略及官方新媒体等公开资料（访问日期 2026-12-16）。时效性数据（在校生数、宿舍配置、场馆开放安排等）会随学校发展变化，请以官方最新发布为准；旧校训“明德、学是、格物、求真”为原泰山医学院时期口径，现行校训为“跬步千里，止于至善”。</p>
+              </article>
+              <article>
+                <span class="about__num">04</span>
+                <h3>交互与体验</h3>
+                <p>拖拽旋转、滚轮缩放、右键平移；点击建筑或标注查看详情，点击“地标漫游”可自动巡游 8 站。快捷键：<kbd>/</kbd> 搜索、<kbd>R</kbd> 复位视角、<kbd>Esc</kbd> 关闭弹层、<kbd>←</kbd> <kbd>→</kbd> 切换导览站点。昼夜滑杆仅改变场景光照氛围，为艺术化日照模拟。</p>
+              </article>
+            </div>
+            <section class="about__sources">
+              <div class="section-title"><span>公开来源</span><span class="eyebrow" id="about-source-count">25 SOURCES</span></div>
+              <ol id="about-sources" class="source-list"></ol>
+            </section>
+            <div class="about__foot">
+              <span>详细调研简报见项目 <a href="/docs/research-notes.md" target="_blank" rel="noopener noreferrer">docs/研究资料.md</a></span>
+              <span>资料更新 · 2026-12-16</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 启动遮罩 -->
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader__mist" aria-hidden="true"></div>
+        <div class="loader__inner">
+          <div class="loader__mark" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <circle cx="48" cy="48" r="45" stroke="currentColor" stroke-width="1"/>
+              <circle cx="48" cy="48" r="38" stroke="currentColor" stroke-width=".6" opacity=".5" stroke-dasharray="1.5 6"/>
+              <path d="M14 61 35 31l11 16 9-12 27 26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M48 51v17M39.5 59.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 72h72" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+            </svg>
+          </div>
+          <span class="eyebrow">SHANDONG FIRST MEDICAL UNIVERSITY <i>·</i> TAI'AN</span>
+          <h1>山一大 <em>·</em> 长城路校区</h1>
+          <p class="loader__sub">校园数字孪生 <span>CAMPUS DIGITAL TWIN</span></p>
+          <div class="loader__bar"><span id="loader-bar"></span></div>
+          <p class="loader__status" id="loader-status">正在构建三维校园场景…</p>
+        </div>
+        <div class="loader__foot"><span>泰山脚下</span><i></i><span>长城路 619 号</span><i></i><span>2026</span></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
